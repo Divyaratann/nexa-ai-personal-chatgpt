@@ -1,13 +1,26 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useSyncExternalStore } from "react";
 import { Eye, EyeOff, Lock, Mail, ShieldCheck, Sparkles, User as UserIcon } from "lucide-react";
-import { apiFetch, setStoredToken } from "@/lib/api";
+import { API_BASE, apiFetch, setStoredToken } from "@/lib/api";
 import { LANGUAGES } from "@/lib/i18n";
 import { User } from "@/lib/types";
 
 interface AuthScreenProps {
   onAuthenticated: (user: User) => void;
+}
+
+const emptySubscribe = () => () => {};
+
+function useIsRemoteMissingBackend(): boolean {
+  return useSyncExternalStore(
+    emptySubscribe,
+    () =>
+      window.location.hostname !== "localhost" &&
+      window.location.hostname !== "127.0.0.1" &&
+      API_BASE.includes("localhost"),
+    () => false
+  );
 }
 
 export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
@@ -19,6 +32,7 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
   const [showPw, setShowPw] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  const isRemoteMissingBackend = useIsRemoteMissingBackend();
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -82,6 +96,13 @@ export default function AuthScreen({ onAuthenticated }: AuthScreenProps) {
             Create Account
           </button>
         </div>
+
+        {isRemoteMissingBackend && (
+          <div className="mb-4 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-2.5 text-xs text-amber-800">
+            <strong>Backend URL not configured:</strong> Deploy <code>backend/</code> to Render or Railway, then set{" "}
+            <code>NEXT_PUBLIC_API_URL</code> in Netlify Environment Variables and redeploy.
+          </div>
+        )}
 
         {error && (
           <div className="mb-4 rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-700">
