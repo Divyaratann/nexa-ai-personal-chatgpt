@@ -26,12 +26,16 @@ cd d:\dex.di\backend
 .\.venv\Scripts\python.exe -m pytest -v
 ```
 
-## Cloud Serverless Deployment (Vercel + Render / Railway)
+## Cloud Serverless Deployment (Vercel / Netlify + Render / Railway)
 
 ### Frontend on Vercel
 1. Import `frontend/` into Vercel (uses `frontend/vercel.json`).
 2. Set environment variable `NEXT_PUBLIC_API_URL` to your deployed backend URL (e.g., `https://nexa-ai-backend.onrender.com`).
 
+### Frontend on Netlify
+1. Connect the GitHub repository in Netlify (root `netlify.toml` sets `base = "frontend"` and `@netlify/plugin-nextjs`).
+2. In **Netlify → Site Configuration → Environment Variables**, set `NEXT_PUBLIC_API_URL` to your deployed Render/Railway backend URL (Netlify only hosts the Next.js UI; the Python FastAPI backend must be deployed on Render or Railway).
+
 ### Backend on Render or Railway
-- **Render**: Connect repo with root `render.yaml` (provisions FastAPI web service + PostgreSQL database). Set `CORS_ORIGINS` to your Vercel URL.
+- **Render**: Connect repo with root `render.yaml` (provisions FastAPI web service + PostgreSQL database). Set `CORS_ORIGINS` to your Vercel/Netlify URL (e.g., `https://your-site.netlify.app`).
 - **Railway**: Deploy `backend/` using `backend/Dockerfile` and `backend/railway.json`. Attach a PostgreSQL plugin (`DATABASE_URL`) and set `SECRET_KEY` and `CORS_ORIGINS`.
