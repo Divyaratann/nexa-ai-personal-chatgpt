@@ -138,7 +138,7 @@ export default function AdminPanelView({ onModelsRefresh }: { onModelsRefresh: (
   };
 
   return (
-    <div className="h-full overflow-y-auto p-4 sm:p-6">
+    <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6">
       <div className="mx-auto max-w-6xl space-y-6">
         <div className="flex items-center gap-2.5">
           <Shield className="h-6 w-6 text-indigo-500" />

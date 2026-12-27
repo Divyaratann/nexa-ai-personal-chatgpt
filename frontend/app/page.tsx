@@ -129,7 +129,7 @@ export default function HomePage() {
 
   if (booting) {
     return (
-      <div className="flex h-screen items-center justify-center bg-slate-50 text-sm text-slate-500">
+      <div className="flex h-dvh w-full items-center justify-center bg-slate-50 text-sm text-slate-500">
         Loading NEXA AI...
       </div>
     );
@@ -140,7 +140,7 @@ export default function HomePage() {
   }
 
   return (
-    <div className="flex h-screen w-screen overflow-hidden bg-white text-slate-900">
+    <div className="flex h-dvh w-full max-w-full overflow-hidden bg-white text-slate-900">
       <Sidebar
         user={user}
         conversations={conversations}
@@ -159,9 +159,9 @@ export default function HomePage() {
         onLogout={() => void handleLogout()}
       />
 
-      <main className="flex min-w-0 flex-1 flex-col overflow-hidden">
+      <main className="flex min-h-0 min-w-0 flex-1 flex-col overflow-hidden">
         {activeTab !== "chat" && (
-          <div className="flex items-center gap-2 border-b border-slate-200 px-3 py-2 md:hidden dark:border-slate-800">
+          <div className="flex shrink-0 items-center gap-2 border-b border-slate-200 px-3 pt-[max(0.5rem,env(safe-area-inset-top))] pb-2 md:hidden">
             <button
               type="button"
               onClick={() => setMobileOpen(true)}

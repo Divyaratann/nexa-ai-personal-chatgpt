@@ -31,7 +31,7 @@ export function SmartSearchView({ onJumpToChat }: { onJumpToChat: (conversationI
   };
 
   return (
-    <div className="h-full overflow-y-auto p-4 sm:p-6">
+    <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6">
       <div className="mx-auto max-w-4xl space-y-6">
         <div>
           <h1 className="text-xl font-bold">Smart Unified Search</h1>
@@ -45,7 +45,7 @@ export function SmartSearchView({ onJumpToChat }: { onJumpToChat: (conversationI
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search chats and uploaded PDF/DOCX/CSV/Excel files..."
-            className="flex-1 min-w-[220px] rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-sm dark:border-slate-800 dark:bg-slate-950"
+            className="min-w-0 w-full sm:flex-1 rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-base sm:text-sm"
           />
           <select
             value={scope}
@@ -158,7 +158,7 @@ export function DeveloperApiView() {
   -d '{"model":"nexa-demo-pro","messages":[{"role":"user","content":"Summarize my uploaded docs"}],"use_rag":true}'`;
 
   return (
-    <div className="h-full overflow-y-auto p-4 sm:p-6">
+    <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6">
       <div className="mx-auto max-w-4xl space-y-6">
         <div>
           <h1 className="text-xl font-bold">External API Integration</h1>

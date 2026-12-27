@@ -129,7 +129,7 @@ export default function StudiosView({ models, defaultModel }: { models: ModelInf
   };
 
   return (
-    <div className="h-full overflow-y-auto p-4 sm:p-6">
+    <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6">
       <div className="mx-auto max-w-5xl space-y-6">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <div>
@@ -171,7 +171,7 @@ export default function StudiosView({ models, defaultModel }: { models: ModelInf
                   value={imgPrompt}
                   onChange={(e) => setImgPrompt(e.target.value)}
                   placeholder="Describe the image to generate (e.g., Futuristic neural network glass architecture at sunset)..."
-                  className="flex-1 min-w-[240px] rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-sm dark:border-slate-800 dark:bg-slate-900"
+                  className="min-w-0 w-full sm:flex-1 rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2 text-base sm:text-sm"
                 />
                 <select
                   value={imgStyle}

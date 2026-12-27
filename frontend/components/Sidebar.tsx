@@ -87,7 +87,7 @@ export default function Sidebar({
   };
 
   const sidebarBody = (
-    <aside className="flex h-full w-72 flex-col border-r border-slate-200 bg-slate-50 text-slate-800 dark:border-slate-800 dark:bg-slate-950 dark:text-slate-100">
+    <aside className="flex h-dvh w-72 max-w-[85vw] flex-col border-r border-slate-200 bg-slate-50 pt-[env(safe-area-inset-top)] pb-[env(safe-area-inset-bottom)] text-slate-800">
       <div className="flex items-center justify-between border-b border-slate-200 px-4 py-3.5 dark:border-slate-800">
         <div className="flex items-center gap-2.5">
           <div className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-indigo-600 to-violet-600 text-white shadow">
@@ -162,7 +162,7 @@ export default function Sidebar({
         </div>
       </div>
 
-      <div className="flex-1 space-y-1 overflow-y-auto px-2.5 pb-3">
+      <div className="min-h-0 flex-1 space-y-1 overflow-y-auto px-2.5 pb-3">
         {filteredConvs.length === 0 ? (
           <div className="px-2 py-4 text-center text-[11px] text-slate-400">No conversations yet.</div>
         ) : (

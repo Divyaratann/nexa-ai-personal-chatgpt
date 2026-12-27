@@ -89,7 +89,7 @@ export default function SandboxAndToolsView({ defaultModel, language }: { defaul
   };
 
   return (
-    <div className="h-full overflow-y-auto p-4 sm:p-6">
+    <div className="min-h-0 flex-1 overflow-y-auto p-4 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:p-6">
       <div className="mx-auto max-w-5xl space-y-6">
         <div>
           <h1 className="text-xl font-bold">Isolated Python Sandbox & AI Tools</h1>
