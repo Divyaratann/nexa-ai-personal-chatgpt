@@ -212,8 +212,10 @@ async def run_agentic_chat_stream(
             yield _sse_event("token", {"content": token})
     except Exception as exc:
         err_msg = f"Provider error: {exc}"
+        err_block = f"> **Error:** {err_msg}"
         yield _sse_event("error", {"detail": err_msg})
-        full_parts.append(f"\n\n> **Error:** {err_msg}")
+        yield _sse_event("token", {"content": err_block})
+        full_parts.append(err_block)
 
     full_text = "".join(full_parts)
     tokens_est = estimate_tokens(system_prompt + user_message_text + full_text)
